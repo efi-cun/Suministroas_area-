@@ -1,0 +1,61 @@
+name: EFI Portal — Sincronización Drive & GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * 1-5" # Lunes a viernes 7:00 AM COT (12:00 UTC)
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  sync-drive-optional:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.EFI_DRIVE_ENDPOINT != '' }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Descargar último efi_compact.json desde Google Drive (Apps Script)
+        run: |
+          curl -fsSL "${{ secrets.EFI_DRIVE_ENDPOINT }}?action=data" -o efi_drive_tmp.json
+          python3 -c "import json; d=json.load(open('efi_drive_tmp.json')); assert d.get('ok') and 'cargos' in d, 'JSON inválido desde Drive'"
+          mv efi_drive_tmp.json efi_compact.json
+
+      - name: Commit si hay cambios desde Google Drive
+        run: |
+          git config user.name "EFI Sync Bot"
+          git config user.email "efi-bot@users.noreply.github.com"
+          git add efi_compact.json
+          git diff --staged --quiet || (git commit -m "chore: sync efi_compact.json desde Google Drive" && git push)
+
+  deploy-pages:
+    needs: sync-drive-optional
+    if: ${{ !cancelled() }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

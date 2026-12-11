@@ -1,0 +1,105 @@
+================================================================================
+GUÍA PASO A PASO DEFINITIVA — GOOGLE DRIVE + GITHUB + GITHUB PAGES
+================================================================================
+Carpeta de Google Drive vinculada:
+https://drive.google.com/drive/folders/1BcJzV5kgv5Pt9w12_s78-BJOtRvQm-t5?usp=sharing
+
+Ruta local de esta carpeta lista para subir/ejecutar:
+C:\Users\yeison_oyolat\Downloads\Suministros áreas-20261201T193112Z-1-001\Suministros áreas\EFI_Paquete_Drive
+
+================================================================================
+ARCHIVOS EN ESTA CARPETA (QUÉ ES CADA UNO)
+================================================================================
+1. index.html / EFI_Portal_Interactivo.html -> Portal web interactivo (7 estudios).
+2. efi_compact.json                         -> Base consolidada (149 cargos, 4.833 ítems).
+3. EFI_Drive_AppsScript_Conector.gs         -> Puente Google Apps Script <-> Drive.
+4. .github/workflows/sync-and-pages.yml     -> Publica GitHub Pages y sincroniza Drive.
+5. .nojekyll, .gitignore, README.md         -> Archivos requeridos por GitHub / Pages.
+6. EFI_Centro_Comando_Analitico.xlsm        -> Nuevo libro Excel analítico.
+7. EFI_Planificador_Rutas_Formacion.xlsm    -> Libro maestro original de rutas.
+8. _vba_cmd_src/                            -> Módulos VBA para importar en Excel.
+
+================================================================================
+PARTE 1: GOOGLE DRIVE + APPS SCRIPT (YA PUBLICADO Y VERIFICADO)
+================================================================================
+- Carpeta Drive: https://drive.google.com/drive/folders/1BcJzV5kgv5Pt9w12_s78-BJOtRvQm-t5?usp=sharing
+- ID Implementación Apps Script:
+  AKfycby6VWojoFop54BFOK9GL-4bpgFb3LgYJ8CLWpU21vylBbSqMxtOQn2rIUyN5sSY35rv
+- URL Web App en vivo (YA PRECONFIGURADA en index.html / EFI_Portal_Interactivo.html):
+  https://script.google.com/macros/s/AKfycby6VWojoFop54BFOK9GL-4bpgFb3LgYJ8CLWpU21vylBbSqMxtOQn2rIUyN5sSY35rv/exec
+
+Pruebas rápidas en navegador (verificadas OK):
+  - Salud:   https://script.google.com/macros/s/AKfycby6VWojoFop54BFOK9GL-4bpgFb3LgYJ8CLWpU21vylBbSqMxtOQn2rIUyN5sSY35rv/exec?action=health
+  - Lista:   https://script.google.com/macros/s/AKfycby6VWojoFop54BFOK9GL-4bpgFb3LgYJ8CLWpU21vylBbSqMxtOQn2rIUyN5sSY35rv/exec?action=list
+  - Datos:   https://script.google.com/macros/s/AKfycby6VWojoFop54BFOK9GL-4bpgFb3LgYJ8CLWpU21vylBbSqMxtOQn2rIUyN5sSY35rv/exec?action=data
+
+(Si en el futuro haces una nueva implementación de Apps Script, reemplaza la URL
+en la pestaña "Nube: Drive & GitHub" del portal y actualiza el secreto en GitHub).
+
+================================================================================
+PARTE 2: SUBIR A GITHUB Y ACTIVAR GITHUB PAGES
+================================================================================
+2.1 Repositorio GitHub configurado:
+    https://github.com/efi-cun/Suministroas_area-.git
+
+2.2 Comandos usados para subir esta carpeta a GitHub:
+    cd "C:\Users\yeison_oyolat\Downloads\Suministros áreas-20261201T193112Z-1-001\Suministros áreas\EFI_Paquete_Drive"
+    git init -b main
+    git add .
+    git commit -m "feat: portal EFI conectado a Google Drive y GitHub"
+    git remote add origin https://github.com/efi-cun/Suministroas_area-.git
+    git push -u origin main
+
+2.3 Activa GitHub Pages y permisos del Workflow:
+    1) En tu repo de GitHub ve a: Settings -> Pages
+       En "Build and deployment -> Source" selecciona: `GitHub Actions`.
+    2) Ve a: Settings -> Actions -> General -> "Workflow permissions"
+       Marca: `Read and write permissions` -> Save.
+       (Necesario para que el bot pueda actualizar `efi_compact.json` desde Drive).
+    3) Ve a: Settings -> Secrets and variables -> Actions -> "New repository secret":
+       - Name:   `EFI_DRIVE_ENDPOINT`
+       - Secret: `https://script.google.com/macros/s/AKfycby6VWojoFop54BFOK9GL-4bpgFb3LgYJ8CLWpU21vylBbSqMxtOQn2rIUyN5sSY35rv/exec`
+    4) Ve a la pestaña `Actions` -> selecciona `EFI Portal — Sincronización Drive & GitHub Pages`
+       -> clic en `Run workflow` para lanzar la primera sincronización y publicación.
+
+    Tu portal quedará publicado en vivo en:
+    https://efi-cun.github.io/Suministroas_area-/
+
+================================================================================
+PARTE 3: CONECTAR Y VERIFICAR DESDE EL PORTAL WEB (HTML)
+================================================================================
+1. Abre `https://efi-cun.github.io/Suministroas_area-/` (o `index.html` local).
+2. Ve a la pestaña superior "Nube: Drive & GitHub":
+   - Opción A (Leer directo de Google Drive):
+     * Modo: `Google Apps Script Web App`
+     * Pega tu URL `.../exec`
+     * Deja marcada `Sincronizar automáticamente desde Drive / GitHub al abrir el portal`
+     * Clic en `Sincronizar Ahora` -> El indicador superior dirá `Drive: En Vivo`.
+   - Opción B (Leer directo del repositorio GitHub):
+     * Modo: `GitHub Repositorio`
+     * Repositorio: `efi-cun/Suministroas_area-` | Rama: `main` | Archivo: `efi_compact.json`
+     * Token: déjalo vacío si es público (o pega tu PAT `ghp_...` si es privado).
+     * Clic en `Sincronizar Ahora` -> El indicador superior dirá `GitHub: En Vivo`.
+3. Comparte el enlace listo con tu equipo usando el botón `Copiar Link Configurado`
+   (genera una URL con `?driveUrl=...` o `?gh=...` para que a los demás les cargue
+   la conexión automáticamente sin configurar nada).
+
+================================================================================
+PARTE 4: MANTENIMIENTO DIARIO (CUANDO ACTUALICES DATOS EN DRIVE)
+================================================================================
+- Si actualizas `efi_compact.json` o el `.xlsm` en tu carpeta de Google Drive:
+  1) El portal conectado por `Apps Script` verá el cambio inmediatamente al pulsar
+     `Sincronizar Ahora` (o al recargar si está activo el auto-sync).
+  2) GitHub sincronizará automáticamente de lunes a viernes a las 7:00 AM COT
+     (o al instante si entras a `Actions -> Run workflow` en GitHub).
+
+================================================================================
+PARTE 5: MACROS EN EXCEL (OPCIONAL PARA USO LOCAL)
+================================================================================
+Si deseas ejecutar las macros VBA dentro de `EFI_Centro_Comando_Analitico.xlsm`:
+1. Abre `EFI_Centro_Comando_Analitico.xlsm` y habilita contenido.
+2. Pulsa `Alt + F11` -> clic derecho sobre `VBAProject` -> `Importar archivo...` (`Ctrl + M`).
+3. Importa en orden los 6 archivos de `_vba_cmd_src/` (`modCmdUtils.bas`,
+   `modCmdSincronizacion.bas`, `modCmdSimulador.bas`, `modCmdAnalitica.bas`,
+   `frmSimuladorCohorte.frm`, `frmComparadorCargos.frm`) y guarda (`Ctrl + S`).
+================================================================================

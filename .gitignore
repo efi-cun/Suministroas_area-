@@ -1,0 +1,5 @@
+~$*.xlsx
+~$*.xlsm
+Thumbs.db
+.DS_Store
+*.tmp
