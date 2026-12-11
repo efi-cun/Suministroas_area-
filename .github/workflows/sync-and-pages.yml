@@ -19,19 +19,29 @@ concurrency:
 jobs:
   sync-drive-optional:
     runs-on: ubuntu-latest
-    if: ${{ secrets.EFI_DRIVE_ENDPOINT != '' }}
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Descargar último efi_compact.json desde Google Drive (Apps Script)
+      - name: Descargar último efi_compact.json desde Google Drive (si secreto configurado)
+        env:
+          EFI_DRIVE_URL: ${{ secrets.EFI_DRIVE_ENDPOINT }}
         run: |
-          curl -fsSL "${{ secrets.EFI_DRIVE_ENDPOINT }}?action=data" -o efi_drive_tmp.json
+          if [ -z "$EFI_DRIVE_URL" ]; then
+            echo "EFI_DRIVE_ENDPOINT no configurado; usando efi_compact.json del repositorio."
+            exit 0
+          fi
+          curl -fsSL "${EFI_DRIVE_URL}?action=data" -o efi_drive_tmp.json
           python3 -c "import json; d=json.load(open('efi_drive_tmp.json')); assert d.get('ok') and 'cargos' in d, 'JSON inválido desde Drive'"
           mv efi_drive_tmp.json efi_compact.json
 
       - name: Commit si hay cambios desde Google Drive
+        env:
+          EFI_DRIVE_URL: ${{ secrets.EFI_DRIVE_ENDPOINT }}
         run: |
+          if [ -z "$EFI_DRIVE_URL" ]; then
+            exit 0
+          fi
           git config user.name "EFI Sync Bot"
           git config user.email "efi-bot@users.noreply.github.com"
           git add efi_compact.json
