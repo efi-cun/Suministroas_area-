@@ -298,7 +298,7 @@ tr:hover td { background: rgba(56, 189, 248, 0.06); }
   font-weight: 700; font-size: 13px; background: rgba(56, 189, 248, 0.09);
 }
 .route-item {
-  display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: start;
+  display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start;
   padding: 10px 14px; border-top: 1px solid var(--border); font-size: 12.5px;
 }
 .route-item.checked { opacity: 0.58; text-decoration: line-through; }
@@ -380,7 +380,7 @@ tr:hover td { background: rgba(56, 189, 248, 0.06); }
   <section class="copilot-bar no-print" style="display:none;">
     <div class="copilot-input-row">
       <strong style="color:var(--cyan);font-size:13px;">EFI Copilot Local:</strong>
-      <input id="copilotInput" class="copilot-input" placeholder="Pregunta o busca al instante: ej. 'Power BI', 'brechas altas en Operaciones', 'top horas', 'SINU', 'Capital Social'..." />
+      <input id="copilotInput" class="copilot-input" placeholder="Pregunta o busca al instante: ej. 'Power BI', 'brechas altas en Operaciones', 'SINU', 'Capital Social'..." />
       <button class="btn btn-primary" id="copilotAskBtn">Consultar</button>
       <button class="btn" id="copilotClearBtn" style="display:none;">Limpiar</button>
     </div>
@@ -388,10 +388,8 @@ tr:hover td { background: rgba(56, 189, 248, 0.06); }
       <span style="font-size:11.5px;color:var(--text-muted);">Consultas rápidas:</span>
       <button class="chip" data-q="Power BI">¿Quién usa Power BI?</button>
       <button class="chip" data-q="SINU">Ecosistema SINU</button>
-      <button class="chip" data-q="top horas">Top 10 cargos más extensos</button>
       <button class="chip" data-q="brechas altas">Brechas críticas (Alta)</button>
       <button class="chip" data-q="incompletos">Cargos Parciales / Vacíos</button>
-      <button class="chip" data-q="Sprint 0">Resumen Sprint 0 TI</button>
     </div>
     <div class="copilot-answer" id="copilotAnswer"></div>
   </section>
@@ -404,7 +402,7 @@ tr:hover td { background: rgba(56, 189, 248, 0.06); }
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h3 class="panel-title">Mapa de Carga Formativa por Área</h3>
+            <h3 class="panel-title">Mapa Formativo por Área</h3>
             <div class="panel-sub">Haz clic en cualquier área para abrir sus cargos en el Explorador 360°</div>
           </div>
           <button class="btn" id="exportAreaCsvBtn">Exportar Resumen CSV</button>
@@ -421,7 +419,7 @@ tr:hover td { background: rgba(56, 189, 248, 0.06); }
         </div>
         <div id="model702010Chart" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;padding:8px 0;"></div>
         <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
-        <h4 style="margin:0 0 10px;font-size:13px;">Distribución por Sprint Ágil (S0 → S4)</h4>
+        <h4 style="margin:0 0 10px;font-size:13px;">Distribución por Sprint Ágil (S1 → S4)</h4>
         <div id="sprintBars"></div>
       </div>
     </div>
@@ -452,9 +450,8 @@ tr:hover td { background: rgba(56, 189, 248, 0.06); }
         </select>
         <select id="fSoftware" class="select"></select>
         <select id="fSort" class="select">
-          <option value="horas_desc">Mayor carga horaria</option>
-          <option value="horas_asc">Menor carga horaria</option>
           <option value="sw_desc">Más softwares</option>
+          <option value="items_desc">Más competencias</option>
           <option value="nombre_asc">Nombre A-Z</option>
         </select>
         <button class="btn" id="exportCargosCsvBtn">Exportar CSV</button>
@@ -491,7 +488,7 @@ tr:hover td { background: rgba(56, 189, 248, 0.06); }
       </div>
       <div class="panel" id="netInspector" style="max-height:622px;overflow-y:auto;">
         <h3 class="panel-title" style="margin-bottom:6px;">Inspector de Nodo</h3>
-        <p style="font-size:12.5px;color:var(--text-dim);">Selecciona un nodo de <strong>Software</strong> (cian/esmeralda) o de <strong>Área</strong> (violeta) en el mapa interactivo para inspeccionar su impacto real, horas y cargos vinculados.</p>
+        <p style="font-size:12.5px;color:var(--text-dim);">Selecciona un nodo de <strong>Software</strong> (cian/esmeralda) o de <strong>Área</strong> (violeta) en el mapa interactivo para inspeccionar su impacto real y cargos vinculados.</p>
       </div>
     </div>
   </section>
@@ -526,10 +523,10 @@ tr:hover td { background: rgba(56, 189, 248, 0.06); }
     <div class="panel" style="margin-bottom:16px;">
       <div class="panel-head">
         <div>
-          <h3 class="panel-title">Simulador de Olas de Ingreso &amp; Gantt de Capacidad</h3>
-          <div class="panel-sub">Arma una cohorte multi-cargo y proyecta fecha de liberación, carga diaria de formadores y tickets TI Día 0</div>
+          <h3 class="panel-title">Simulador de Olas de Ingreso &amp; Cohorte</h3>
+          <div class="panel-sub">Arma una cohorte multi-cargo y proyecta requerimientos de software y formación</div>
         </div>
-        <button class="btn" id="simExportCsvBtn">Exportar Plan Gantt CSV</button>
+        <button class="btn" id="simExportCsvBtn">Exportar Plan CSV</button>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px;">
         <div style="flex:1.5;min-width:240px;">
@@ -542,21 +539,6 @@ tr:hover td { background: rgba(56, 189, 248, 0.06); }
         </div>
         <button class="btn btn-primary" id="simAddBtn">+ Agregar Cargo</button>
         <button class="btn" id="simPresetBtn">Cargar Cohorte Demo</button>
-        <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;">
-          <div>
-            <label style="font-size:11.5px;color:var(--text-dim);display:block;margin-bottom:4px;">Inicio</label>
-            <input id="simStart" type="date" class="input">
-          </div>
-          <div>
-            <label style="font-size:11.5px;color:var(--text-dim);display:block;margin-bottom:4px;">Horas/Día</label>
-            <select id="simHoursDay" class="select">
-              <option value="4">4 h/día</option>
-              <option value="6">6 h/día</option>
-              <option value="7.5" selected>7.5 h/día</option>
-              <option value="8">8 h/día</option>
-            </select>
-          </div>
-        </div>
       </div>
       <div id="simQueue" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
     </div>
@@ -569,7 +551,7 @@ tr:hover td { background: rgba(56, 189, 248, 0.06); }
       <div class="panel-head">
         <div>
           <h3 class="panel-title">Tablero Kanban en Vivo (Cohorte Activa)</h3>
-          <div class="panel-sub">Seguimiento de Time-To-Productivity (TTP), validaciones DoD y bloqueos activos</div>
+          <div class="panel-sub">Seguimiento de validaciones de competencia y bloqueos activos</div>
         </div>
       </div>
       <div class="kanban-cols" id="kanbanBoard"></div>
@@ -876,9 +858,9 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
       meta: RAW.meta || {},
       cargos: unpack(RAW.cargos),
       software: unpack(RAW.software),
-      rutas: unpack(RAW.rutas),
+      rutas: unpack(RAW.rutas).filter(r => !/^sprint\s*0\b/i.test(String(r["Sprint_Ágil"] || "").trim())),
       brechas: unpack(RAW.brechas),
-      kanban: unpack(RAW.kanban)
+      kanban: unpack(RAW.kanban).filter(k => !/^sprint\s*0\b/i.test(String(k.Estado_Kanban || "").trim()))
     };
     cargoById = new Map();
     swByCargo = new Map();
@@ -976,6 +958,9 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
       if (!rutaByCargo.has(id)) rutaByCargo.set(id, []);
       rutaByCargo.get(id).push(r);
     });
+    DB.cargos.forEach(c => {
+      c._items = (rutaByCargo.get(c.ID_Cargo) || []).length;
+    });
 
     AREAS = Array.from(areasSet).sort();
     SW_LIST = Array.from(swGlobalMap.values()).sort((a, b) => b.cargos.size - a.cargos.size);
@@ -991,30 +976,6 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
   }
   function fmtNum(n, dec=0) {
     return Number(n || 0).toLocaleString("es-CO", { minimumFractionDigits: dec, maximumFractionDigits: dec });
-  }
-  function addBusinessDays(startStr, bDays) {
-    const d = startStr ? new Date(startStr + "T12:00:00") : new Date();
-    while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
-    let added = 0;
-    while (added < bDays) {
-      d.setDate(d.getDate() + 1);
-      if (d.getDay() !== 0 && d.getDay() !== 6) added++;
-    }
-    return d.toISOString().slice(0, 10);
-  }
-  function countBusinessDays(startStr, endStr) {
-    if (!startStr || !endStr) return 1;
-    const d1 = new Date(startStr + "T12:00:00");
-    const d2 = new Date(endStr + "T12:00:00");
-    if (isNaN(d1) || isNaN(d2) || d2 < d1) return 1;
-    let count = 0;
-    const cur = new Date(d1);
-    while (cur <= d2) {
-      const day = cur.getDay();
-      if (day !== 0 && day !== 6) count++;
-      cur.setDate(cur.getDate() + 1);
-    }
-    return Math.max(1, count);
   }
   function downloadCSV(filename, rows) {
     const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
@@ -1050,14 +1011,11 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
   // STUDIO 1: EJECUTIVO
   // ========================================================
   function renderExec() {
-    const totalHoras = DB.cargos.reduce((s, c) => s + c._horas, 0);
-    const compProm = DB.cargos.reduce((s, c) => s + c._comp, 0) / (DB.cargos.length || 1);
     const completos = DB.cargos.filter(c => c.Estado_Suministro === "Completo").length;
-    const brechasAltas = DB.brechas.filter(b => b.Severidad === "Alta").length;
 
     const kpis = [
       { l: "Cargos Mapeados", v: fmtNum(DB.cargos.length), s: `${completos} completos · ${AREAS.length} áreas`, c: "var(--cyan)" },
-      { l: "Ítems de Aprendizaje", v: fmtNum(DB.rutas.length), s: "Rutas Sprints 0 a 4", c: "var(--indigo)" },
+      { l: "Competencias y Habilidades", v: fmtNum(DB.rutas.length), s: "Rutas Sprints 1 a 4", c: "var(--indigo)" },
       { l: "Ecosistema Software", v: fmtNum(SW_LIST.length), s: `${fmtNum(DB.software.length)} asignaciones totales`, c: "var(--violet)" }
     ];
     document.getElementById("execKpis").innerHTML = kpis.map(k => `
@@ -1070,21 +1028,21 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
     // Area bars
     const areaStats = AREAS.map(ar => {
       const list = DB.cargos.filter(c => c._area === ar);
-      const hrs = list.reduce((s, c) => s + c._horas, 0);
+      const items = list.reduce((s, c) => s + (rutaByCargo.get(c.ID_Cargo) || []).length, 0);
       const comp = list.filter(c => c.Estado_Suministro === "Completo").length;
-      return { area: ar, cargos: list.length, hrs, avg: hrs / (list.length || 1), comp };
-    }).sort((a, b) => b.hrs - a.hrs);
-    const maxHrsArea = Math.max(...areaStats.map(a => a.hrs), 1);
+      return { area: ar, cargos: list.length, items, comp };
+    }).sort((a, b) => b.cargos - a.cargos || b.items - a.items);
+    const maxCargosArea = Math.max(...areaStats.map(a => a.cargos), 1);
 
     document.getElementById("areaBars").innerHTML = areaStats.map((a, idx) => {
-      const pct = (a.hrs / maxHrsArea) * 100;
+      const pct = (a.cargos / maxCargosArea) * 100;
       const colors = ["var(--cyan)", "var(--indigo)", "var(--emerald)", "var(--violet)", "var(--amber)"];
       const col = colors[idx % colors.length];
       return `
         <div class="bar-row" onclick="filterByArea('${esc(a.area)}')">
           <div class="bar-top">
-            <span><strong>${esc(a.area)}</strong> <span style="color:var(--text-muted)">(${a.cargos} cargos · ${a.comp} completos)</span></span>
-            <span><strong>${fmtNum(a.hrs, 0)} h</strong> <span style="color:var(--text-muted)">(${fmtNum(a.avg, 1)} h/cargo)</span></span>
+            <span><strong>${esc(a.area)}</strong> <span style="color:var(--text-muted)">(${a.comp} completos)</span></span>
+            <span><strong>${a.cargos} cargos</strong> <span style="color:var(--text-muted)">(${fmtNum(a.items, 0)} competencias)</span></span>
           </div>
           <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${col}"></div></div>
         </div>`;
@@ -1092,8 +1050,8 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
 
     document.getElementById("exportAreaCsvBtn").onclick = () => {
       downloadCSV("EFI_Resumen_Areas.csv", [
-        ["Area", "Cargos", "Completos", "Horas_Totales", "Promedio_Horas_Cargo"],
-        ...areaStats.map(a => [a.area, a.cargos, a.comp, a.hrs.toFixed(1), a.avg.toFixed(1)])
+        ["Area", "Cargos", "Completos", "Competencias_Habilidades"],
+        ...areaStats.map(a => [a.area, a.cargos, a.comp, a.items])
       ]);
     };
 
@@ -1132,25 +1090,25 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
     const spMap = new Map();
     DB.rutas.forEach(r => {
       const sp = String(r["Sprint_Ágil"] || "Otro");
-      if (!spMap.has(sp)) spMap.set(sp, { name: sp, count: 0, hrs: 0 });
-      const o = spMap.get(sp); o.count++; o.hrs += Number(r.Duración_Horas) || 0;
+      if (!spMap.has(sp)) spMap.set(sp, { name: sp, count: 0 });
+      spMap.get(sp).count++;
     });
     const spArr = Array.from(spMap.values()).sort((a, b) => a.name.localeCompare(b.name));
-    const maxSp = Math.max(...spArr.map(s => s.hrs), 1);
+    const maxSp = Math.max(...spArr.map(s => s.count), 1);
     document.getElementById("sprintBars").innerHTML = spArr.map(s => `
       <div class="bar-row" style="margin-bottom:6px;padding:2px 0;">
         <div class="bar-top">
-          <span>${esc(s.name)} (${fmtNum(s.count)} ítems)</span>
-          <strong>${fmtNum(s.hrs, 0)} h</strong>
+          <span>${esc(s.name)}</span>
+          <strong>${fmtNum(s.count)} ítems</strong>
         </div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(s.hrs/maxSp*100).toFixed(1)}%;background:linear-gradient(90deg,var(--cyan),var(--indigo))"></div></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(s.count/maxSp*100).toFixed(1)}%;background:linear-gradient(90deg,var(--cyan),var(--indigo))"></div></div>
       </div>`).join("");
 
     // Top 12 Software table
     const top12 = SW_LIST.slice(0, 12);
     document.getElementById("topSoftwareTable").innerHTML = `
       <table>
-        <thead><tr><th>#</th><th>Software Estándar</th><th>Categoría</th><th>Cargos</th><th>Áreas</th><th>Horas Est.</th><th>Acción</th></tr></thead>
+        <thead><tr><th>#</th><th>Software Estándar</th><th>Categoría</th><th>Cargos</th><th>Áreas</th><th>Acción</th></tr></thead>
         <tbody>
           ${top12.map((s, i) => `
             <tr>
@@ -1159,7 +1117,6 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
               <td>${esc(s.cat)}</td>
               <td><span class="badge b-info">${s.cargos.size} cargos</span></td>
               <td>${s.areas.size} / ${AREAS.length}</td>
-              <td>${fmtNum(s.hours, 1)} h</td>
               <td><button class="btn" onclick="filterBySoftware('${esc(s.name)}')">Ver Cargos</button></td>
             </tr>`).join("")}
         </tbody>
@@ -1229,8 +1186,7 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
       return true;
     });
 
-    if (sort === "horas_desc") list.sort((a, b) => b._horas - a._horas);
-    else if (sort === "horas_asc") list.sort((a, b) => a._horas - b._horas);
+    if (sort === "items_desc") list.sort((a, b) => b._items - a._items);
     else if (sort === "sw_desc") list.sort((a, b) => b._swCount - a._swCount);
     else list.sort((a, b) => String(a.Cargo).localeCompare(String(b.Cargo)));
     return list;
@@ -1253,7 +1209,7 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
           <div class="cargo-title">${esc(c.Cargo)}${c.Sub_Rol ? ` <span style="color:var(--cyan);font-size:12px;">[${esc(c.Sub_Rol)}]</span>` : ""}</div>
           <div class="cargo-meta">
             <span>${esc(c._area)}</span>
-            <strong>${fmtNum(c._horas, 1)} h · ${specificSw.length} esp. + 8 transv.</strong>
+            <strong>${specificSw.length} esp. + 8 transv.</strong>
           </div>
           <div class="sw-pills">
             ${previewSw.map(s => `<span class="sw-pill">${esc(s.Software_Estandar)}</span>`).join("")}
@@ -1270,8 +1226,8 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
   document.getElementById("exportCargosCsvBtn").onclick = () => {
     const list = getFilteredCargos();
     downloadCSV("EFI_Cargos_Filtrados.csv", [
-      ["ID_Cargo","Area","Subarea","Cargo","Sub_Rol","Software_Count","Items","Horas_Total","Estado"],
-      ...list.map(c => [c.ID_Cargo, c._area, c.Subárea_Origen, c.Cargo, c.Sub_Rol, c._swCount, c._items, c._horas, c.Estado_Suministro])
+      ["ID_Cargo","Area","Subarea","Cargo","Sub_Rol","Software_Count","Competencias","Estado"],
+      ...list.map(c => [c.ID_Cargo, c._area, c.Subárea_Origen, c.Cargo, c.Sub_Rol, c._swCount, c._items, c.Estado_Suministro])
     ]);
   };
 
@@ -1290,11 +1246,6 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
       sprints.get(sp).push(it);
     });
 
-    const todayStr = new Date().toISOString().slice(0, 10);
-    const baseRutaHrs = items.reduce((a, b) => a + (Number(b.Duración_Horas) || 0), 0) || c._horas || 1;
-    const initTotalHrs = c._horas > 0 ? c._horas : baseRutaHrs;
-    const initDays = Math.max(1, Math.ceil(initTotalHrs / 7.5));
-    const defaultEndStr = addBusinessDays(todayStr, initDays - 1);
     const drawer = document.getElementById("cargoDrawer");
     drawer.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:16px;">
@@ -1311,28 +1262,14 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
       </div>
 
       <div class="panel" style="margin-bottom:14px;padding:14px;">
-        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:end;justify-content:space-between;">
-          <div>
-            <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px;">CARGA TOTAL (EDITABLE)</div>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <input type="number" id="drTotalHrs" min="1" step="0.5" value="${initTotalHrs.toFixed(1)}" class="input" style="width:92px;font-weight:800;font-size:15px;color:var(--cyan);padding:5px 8px;">
-              <strong style="font-size:14px;color:var(--cyan);">horas</strong>
-              <span style="font-size:12px;color:var(--text-dim);">(${items.length} ítems · ${sws.length} softwares)</span>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <label style="font-size:12px;">Fecha Inicio: <input type="date" id="drStart" value="${todayStr}" class="input" style="padding:5px 8px;"></label>
-            <label style="font-size:12px;">Fecha Fin: <input type="date" id="drEnd" value="${defaultEndStr}" class="input" style="padding:5px 8px;"></label>
-            <div id="drTTP" style="font-size:12.5px;font-weight:700;color:var(--emerald);"></div>
-          </div>
-        </div>
-        <div style="margin-top:10px;">
-          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <span style="font-size:12.5px;color:var(--text-dim);"><strong>${items.length}</strong> competencias y habilidades · <strong>${sws.length}</strong> softwares</span>
+          <div style="font-size:12px;display:flex;gap:8px;align-items:center;">
             <span>Progreso Checklist Interactivo</span>
             <strong id="drCheckPct">0%</strong>
           </div>
-          <div class="bar-track"><div class="bar-fill" id="drCheckBar" style="width:0%;background:var(--emerald)"></div></div>
         </div>
+        <div class="bar-track"><div class="bar-fill" id="drCheckBar" style="width:0%;background:var(--emerald)"></div></div>
       </div>
 
       ${brechasCargo.length ? `
@@ -1345,36 +1282,33 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
         <h4 style="margin:0 0 8px;">Aplicativos Transversales de Toda la Institución (${sws.filter(s => s._isInstBase).length})</h4>
         <div class="table-wrap" style="margin-bottom:14px;">
           <table>
-            <thead><tr><th>Ecosistema Transversal</th><th>Módulos / Herramientas</th><th>Horas</th><th>Competencia</th></tr></thead>
+            <thead><tr><th>Ecosistema Transversal</th><th>Módulos / Herramientas</th><th>Competencia</th></tr></thead>
             <tbody>
-              ${sws.filter(s => s._isInstBase).map(s => `<tr><td><strong>${esc(s.Software_Estandar)}</strong></td><td>${esc(s.Módulo_Subherramienta)}</td><td>${fmtNum(s.Horas_Est,1)} h</td><td>${esc(s.Criterio_DoD)}</td></tr>`).join("")}
+              ${sws.filter(s => s._isInstBase).map(s => `<tr><td><strong>${esc(s.Software_Estandar)}</strong></td><td>${esc(s.Módulo_Subherramienta)}</td><td>${esc(s.Criterio_DoD)}</td></tr>`).join("")}
             </tbody>
           </table>
         </div>
         <h4 style="margin:0 0 8px;">Aplicativos Específicos del Cargo (${sws.filter(s => !s._isInstBase).length})</h4>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Software</th><th>Módulo</th><th>Nivel</th><th>Horas</th><th>Competencia</th></tr></thead>
+            <thead><tr><th>Software</th><th>Módulo</th><th>Nivel</th><th>Competencia</th></tr></thead>
             <tbody>
-              ${sws.filter(s => !s._isInstBase).map(s => `<tr><td><strong>${esc(s.Software_Estandar)}</strong></td><td>${esc(s.Módulo_Subherramienta)}</td><td>${esc(s.Nivel_Dominio)}</td><td>${fmtNum(s.Horas_Est,1)} h</td><td>${esc(s.Criterio_DoD)}</td></tr>`).join("") || "<tr><td colspan='5'>Solo aplica suite transversal institucional</td></tr>"}
+              ${sws.filter(s => !s._isInstBase).map(s => `<tr><td><strong>${esc(s.Software_Estandar)}</strong></td><td>${esc(s.Módulo_Subherramienta)}</td><td>${esc(s.Nivel_Dominio)}</td><td>${esc(s.Criterio_DoD)}</td></tr>`).join("") || "<tr><td colspan='4'>Solo aplica suite transversal institucional</td></tr>"}
             </tbody>
           </table>
         </div>
       </div>
 
-      <h4 style="margin:14px 0 10px;">Ruta de Aprendizaje Paso a Paso (Sprint 0 → Sprint 4)</h4>
-      ${Array.from(sprints.entries()).map(([spName, spItems]) => {
-        const spHrs = spItems.reduce((a, b) => a + (Number(b.Duración_Horas)||0), 0);
-        return `
+      <h4 style="margin:14px 0 10px;">Ruta de Aprendizaje Paso a Paso (Sprint 1 → Sprint 4)</h4>
+      ${Array.from(sprints.entries()).map(([spName, spItems]) => `
           <div class="sprint-block">
             <div class="sprint-head">
               <span>${esc(spName)}</span>
-              <span>${spItems.length} ítems · <span class="sprint-hrs" data-base="${spHrs}">${fmtNum(spHrs, 1)}</span> h</span>
+              <span>${spItems.length} ítems</span>
             </div>
             ${spItems.map(it => {
               const key = it.ID_Ruta_Item;
               const chk = !!checklistState[key];
-              const itH = Number(it.Duración_Horas) || 0;
               return `
                 <div class="route-item ${chk?'checked':''}" data-rkey="${esc(key)}">
                   <input type="checkbox" ${chk?'checked':''} onchange="toggleRouteCheck('${esc(key)}','${esc(idCargo)}',this.checked)">
@@ -1385,35 +1319,11 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
                     </div>
                     <div style="color:var(--emerald);font-size:11.5px;margin-top:2px;">Competencia: ${esc(it.Criterio_DoD)}</div>
                   </div>
-                  <div class="item-hrs" data-base="${itH}" style="font-weight:700;white-space:nowrap;">${fmtNum(itH,1)} h</div>
                 </div>`;
             }).join("")}
-          </div>`;
-      }).join("")}
+          </div>`).join("")}
     `;
 
-    function updateDrawerCalc() {
-      const totalH = Math.max(0.5, Number(document.getElementById("drTotalHrs").value) || initTotalHrs);
-      const st = document.getElementById("drStart").value;
-      const en = document.getElementById("drEnd").value;
-      const days = countBusinessDays(st, en);
-      const hpd = totalH / days;
-      document.getElementById("drTTP").textContent = `${days} días hábiles · ${fmtNum(hpd, 2)} h/día`;
-
-      const factor = baseRutaHrs > 0 ? (totalH / baseRutaHrs) : 1;
-      drawer.querySelectorAll(".sprint-hrs").forEach(el => {
-        const b = Number(el.dataset.base) || 0;
-        el.textContent = fmtNum(b * factor, 1);
-      });
-      drawer.querySelectorAll(".item-hrs").forEach(el => {
-        const b = Number(el.dataset.base) || 0;
-        el.textContent = fmtNum(b * factor, 1) + " h";
-      });
-    }
-    document.getElementById("drTotalHrs").addEventListener("input", updateDrawerCalc);
-    document.getElementById("drStart").addEventListener("change", updateDrawerCalc);
-    document.getElementById("drEnd").addEventListener("change", updateDrawerCalc);
-    updateDrawerCalc();
     updateDrawerProgress(idCargo);
     document.getElementById("cargoDrawerBackdrop").classList.add("open");
   };
@@ -1558,14 +1468,14 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
         <span class="badge b-info">${esc(s.cat)}</span>
         <h3 style="margin:8px 0 4px;">${esc(s.name)}</h3>
         <div style="font-size:12.5px;color:var(--text-dim);margin-bottom:10px;">
-          Presente en <strong>${cargosUnicos.length} cargos</strong> across <strong>${s.areas.size} áreas</strong> · ${fmtNum(s.hours,1)} h totales
+          Presente en <strong>${cargosUnicos.length} cargos</strong> across <strong>${s.areas.size} áreas</strong>
         </div>
         <button class="btn btn-primary" style="margin-bottom:12px;width:100%;justify-content:center;" onclick="filterBySoftware('${esc(s.name)}')">Abrir estos cargos en Explorador 360°</button>
         <div style="display:flex;flex-direction:column;gap:7px;">
           ${cargosUnicos.map(c => `
             <div style="padding:8px 10px;border:1px solid var(--border);border-radius:9px;cursor:pointer;" onclick="openCargoDrawer('${esc(c.ID_Cargo)}')">
               <div style="font-weight:700;font-size:12.5px;">[${esc(c.ID_Cargo)}] ${esc(c.Cargo)}</div>
-              <div style="font-size:11.5px;color:var(--text-dim);">${esc(c._area)} · ${fmtNum(c._horas,1)} h</div>
+              <div style="font-size:11.5px;color:var(--text-dim);">${esc(c._area)} · ${c._items} competencias</div>
             </div>`).join("")}
         </div>`;
     } else {
@@ -1597,7 +1507,7 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
       tip.style.left = (e.clientX - r.left + 12) + "px";
       tip.style.top = (e.clientY - r.top + 12) + "px";
       tip.innerHTML = hoveredNetNode.type === "sw"
-        ? `<strong>${esc(hoveredNetNode.label)}</strong><br>${hoveredNetNode.swData.cargos.size} cargos · ${fmtNum(hoveredNetNode.swData.hours,0)} h`
+        ? `<strong>${esc(hoveredNetNode.label)}</strong><br>${hoveredNetNode.swData.cargos.size} cargos`
         : `<strong>${esc(hoveredNetNode.label)}</strong><br>Clic para inspeccionar área`;
     } else {
       tip.style.display = "none";
@@ -1630,9 +1540,8 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
 
     const union = new Set([...mapA.keys(), ...mapB.keys()]);
     const shared = [], onlyA = [], onlyB = [];
-    let hrsSaved = 0;
     union.forEach(sw => {
-      if (mapA.has(sw) && mapB.has(sw)) { shared.push(sw); hrsSaved += mapA.get(sw); }
+      if (mapA.has(sw) && mapB.has(sw)) shared.push(sw);
       else if (mapA.has(sw)) onlyA.push(sw);
       else onlyB.push(sw);
     });
@@ -1646,18 +1555,18 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
           <div class="kpi-sub">${shared.length} herramientas compartidas de ${union.size}</div>
         </div>
         <div class="kpi-card" style="--accent:var(--cyan)">
-          <div class="kpi-label">Ahorro Potencial Co-Formación</div>
-          <div class="kpi-val" style="color:var(--cyan)">${fmtNum(hrsSaved,1)} h</div>
+          <div class="kpi-label">Sinergia Co-Formación</div>
+          <div class="kpi-val" style="color:var(--cyan)">${shared.length}</div>
           <div class="kpi-sub">${jaccard >= 45 ? "Alta sinergia: formar en cohorte conjunta" : "Sinergia moderada/especializada"}</div>
         </div>
         <div class="kpi-card" style="--accent:var(--indigo)">
           <div class="kpi-label">Cargo A (${esc(idA)})</div>
-          <div class="kpi-val">${fmtNum(cA._horas,1)} h</div>
+          <div class="kpi-val">${cA._items}</div>
           <div class="kpi-sub">${esc(cA._area)} · ${mapA.size} softwares</div>
         </div>
         <div class="kpi-card" style="--accent:var(--violet)">
           <div class="kpi-label">Cargo B (${esc(idB)})</div>
-          <div class="kpi-val">${fmtNum(cB._horas,1)} h</div>
+          <div class="kpi-val">${cB._items}</div>
           <div class="kpi-sub">${esc(cB._area)} · ${mapB.size} softwares</div>
         </div>
       </div>
@@ -1704,7 +1613,6 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
   // STUDIO 5: SIMULADOR DE COHORTE & GANTT
   // ========================================================
   let simItems = [];
-  document.getElementById("simStart").value = new Date().toISOString().slice(0, 10);
 
   function addSimCargo(id, qty) {
     const ex = simItems.find(x => x.id === id);
@@ -1719,7 +1627,6 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
     simItems = DB.cargos.slice(0, 5).map((c, i) => ({ id: c.ID_Cargo, qty: i % 2 === 0 ? 2 : 1 }));
     renderSim();
   };
-  ["simStart", "simHoursDay"].forEach(id => document.getElementById(id).addEventListener("change", renderSim));
 
   function renderSim() {
     document.getElementById("simQueue").innerHTML = simItems.map((it, idx) => {
@@ -1731,78 +1638,41 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
     }).join("");
 
     if (!simItems.length) {
-      document.getElementById("simOutput").innerHTML = `<div class="panel">Agrega cargos o haz clic en <strong>Cargar Cohorte Demo</strong> para generar el Gantt.</div>`;
+      document.getElementById("simOutput").innerHTML = `<div class="panel">Agrega cargos o haz clic en <strong>Cargar Cohorte Demo</strong> para proyectar la cohorte.</div>`;
       return;
     }
 
-    const start = document.getElementById("simStart").value;
-    const hpd = Number(document.getElementById("simHoursDay").value) || 7.5;
-    const MAX_D = 14;
-    const dailyLoad = new Array(MAX_D + 1).fill(0);
-    let totalPers = 0, totalHrs = 0, totalTI = 0, maxFin = start;
-
+    let totalPers = 0, totalComp = 0;
     const rows = simItems.map(it => {
       const c = cargoById.get(it.id);
       const rts = rutaByCargo.get(it.id) || [];
-      let h0=0, h1=0, h2=0, h3=0, h4=0, ti=0;
-      rts.forEach(r => {
-        const sp = String(r["Sprint_Ágil"]||""), h = Number(r.Duración_Horas)||0;
-        if (sp.startsWith("Sprint 0")) { h0+=h; ti++; }
-        else if (sp.startsWith("Sprint 1")) h1+=h;
-        else if (sp.startsWith("Sprint 2")) h2+=h;
-        else if (sp.startsWith("Sprint 3")) h3+=h;
-        else h4+=h;
-      });
-      const hForm = h1+h2+h3+h4, hTot = h0+hForm;
-      const days = Math.max(1, Math.ceil(hForm / hpd));
-      const fin = addBusinessDays(start, days - 1);
-      if (fin > maxFin) maxFin = fin;
-      totalPers += it.qty; totalHrs += hTot * it.qty; totalTI += ti * it.qty;
-      dailyLoad[0] += h0 * it.qty;
-      const gantt = [];
-      for (let d = 1; d <= MAX_D; d++) {
-        if (d <= days) {
-          const mid = (d - 0.5) * hpd;
-          const hd = d < days ? hpd : Math.max(0, hForm - (days - 1) * hpd);
-          dailyLoad[d] += hd * it.qty;
-          if (mid <= h1) gantt.push({ l:"S1", bg:"#0ea5e9" });
-          else if (mid <= h1+h2) gantt.push({ l:"S2", bg:"#6366f1" });
-          else if (mid <= h1+h2+h3) gantt.push({ l:"S3", bg:"#10b981" });
-          else gantt.push({ l:"S4", bg:"#f59e0b" });
-        } else gantt.push(null);
-      }
-      return { c, qty: it.qty, ti: ti*it.qty, hTot, hTotC: hTot*it.qty, days, fin, hasS0: h0>0, gantt };
+      const sws = swByCargo.get(it.id) || [];
+      totalPers += it.qty;
+      totalComp += rts.length * it.qty;
+      return { c, qty: it.qty, comp: rts.length, sws: sws.length };
     });
 
-    const peakDay = Math.max(...dailyLoad);
     document.getElementById("simOutput").innerHTML = `
       <div class="kpi-grid">
         <div class="kpi-card" style="--accent:var(--cyan)"><div class="kpi-label">Personas en Cohorte</div><div class="kpi-val">${totalPers}</div></div>
-        <div class="kpi-card" style="--accent:var(--emerald)"><div class="kpi-label">Carga Total Cohorte</div><div class="kpi-val">${fmtNum(totalHrs,1)} h</div></div>
-        <div class="kpi-card" style="--accent:var(--amber)"><div class="kpi-label">Tickets TI Día 0</div><div class="kpi-val">${totalTI}</div></div>
-        <div class="kpi-card" style="--accent:var(--rose)"><div class="kpi-label">Pico Máximo Diario</div><div class="kpi-val">${fmtNum(peakDay,1)} h</div><div class="kpi-sub">Fin estimado: ${maxFin}</div></div>
+        <div class="kpi-card" style="--accent:var(--emerald)"><div class="kpi-label">Cargos Seleccionados</div><div class="kpi-val">${rows.length}</div></div>
+        <div class="kpi-card" style="--accent:var(--indigo)"><div class="kpi-label">Competencias Totales</div><div class="kpi-val">${fmtNum(totalComp)}</div></div>
       </div>
       <div class="panel">
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>Cargo</th><th>Ing.</th><th>TI D0</th><th>Hrs/P</th><th>Días</th><th>Fin Est.</th>
-                <th>D0</th>${Array.from({length:MAX_D},(_,i)=>`<th>D${i+1}</th>`).join("")}
-              </tr>
+              <tr><th>Cargo</th><th>Área</th><th>Ingresos</th><th>Competencias</th><th>Softwares</th></tr>
             </thead>
             <tbody>
               ${rows.map(r => `
                 <tr>
-                  <td><strong>${esc(r.c.Cargo)}</strong><br><span style="font-size:11px;color:var(--text-dim)">${esc(r.c._area)}</span></td>
-                  <td>${r.qty}</td><td>${r.ti}</td><td>${fmtNum(r.hTot,1)}h</td><td>${r.days}</td><td>${r.fin}</td>
-                  <td>${r.hasS0?'<div class="gantt-cell" style="background:#64748b">S0</div>':''}</td>
-                  ${r.gantt.map(g => `<td>${g?`<div class="gantt-cell" style="background:${g.bg}">${g.l}</div>`:''}</td>`).join("")}
+                  <td><strong>${esc(r.c.Cargo)}</strong></td>
+                  <td>${esc(r.c._area)}</td>
+                  <td>${r.qty}</td>
+                  <td>${r.comp}</td>
+                  <td>${r.sws}</td>
                 </tr>`).join("")}
-              <tr style="font-weight:700;background:rgba(56,189,248,0.08)">
-                <td colspan="6">CARGA DIARIA TOTAL HORAS-PERSONA</td>
-                ${dailyLoad.map(v => `<td style="text-align:center">${v>0?fmtNum(v,0):'—'}</td>`).join("")}
-              </tr>
             </tbody>
           </table>
         </div>
@@ -1810,8 +1680,8 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
 
     document.getElementById("simExportCsvBtn").onclick = () => {
       downloadCSV("EFI_Simulacion_Cohorte.csv", [
-        ["ID","Area","Cargo","Ingresos","Tickets_TI","Horas_Persona","Horas_Cohorte","Dias_Habiles","Fin_Estimado"],
-        ...rows.map(r => [r.c.ID_Cargo, r.c._area, r.c.Cargo, r.qty, r.ti, r.hTot.toFixed(1), r.hTotC.toFixed(1), r.days, r.fin])
+        ["ID","Area","Cargo","Ingresos","Competencias","Softwares"],
+        ...rows.map(r => [r.c.ID_Cargo, r.c._area, r.c.Cargo, r.qty, r.comp, r.sws])
       ]);
     };
   }
@@ -1895,11 +1765,7 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
     const ql = q.toLowerCase();
     let html = "";
 
-    if (ql.includes("top") && ql.includes("hora")) {
-      const top = [...DB.cargos].sort((a, b) => b._horas - a._horas).slice(0, 10);
-      html = `<strong>Top 10 cargos con mayor carga formativa:</strong><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">` +
-        top.map(c => `<button class="btn" onclick="openCargoDrawer('${esc(c.ID_Cargo)}')">[${esc(c.ID_Cargo)}] ${esc(c.Cargo)} — <strong>${fmtNum(c._horas,1)} h</strong></button>`).join("") + `</div>`;
-    } else if (ql.includes("brecha") || ql.includes("alta")) {
+    if (ql.includes("brecha") || ql.includes("alta")) {
       const br = DB.brechas.filter(b => b.Severidad === "Alta" && (!ql.includes("operacion") || b["Área (Carpeta)"].toLowerCase().includes("operacion")));
       html = `<strong>Brechas críticas encontradas (${br.length}):</strong><ul style="margin:8px 0 0;padding-left:18px;">` +
         br.slice(0, 8).map(b => `<li><strong>[${esc(b["Área (Carpeta)"])}] ${esc(b.Cargo)}:</strong> ${esc(b.Hallazgo_Descripción)}</li>`).join("") + `</ul>`;
@@ -1907,21 +1773,17 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
       const inc = DB.cargos.filter(c => c.Estado_Suministro !== "Completo");
       html = `<strong>Cargos en estado Parcial o Vacío (${inc.length}):</strong><div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;">` +
         inc.slice(0, 16).map(c => `<button class="btn" onclick="openCargoDrawer('${esc(c.ID_Cargo)}')">[${esc(c.ID_Cargo)}] ${esc(c.Cargo)} (${esc(c.Estado_Suministro)})</button>`).join("") + `</div>`;
-    } else if (ql.includes("sprint 0")) {
-      const s0 = DB.rutas.filter(r => String(r["Sprint_Ágil"]).startsWith("Sprint 0"));
-      const h0 = s0.reduce((a, b) => a + (Number(b.Duración_Horas)||0), 0);
-      html = `<strong>Resumen Sprint 0 (Alistamiento y Accesos TI):</strong> ${fmtNum(s0.length)} requerimientos TI mapeados (${fmtNum(h0,1)} horas de alistamiento previo al Día 1).`;
     } else {
       const swMatches = SW_LIST.filter(s => s.name.toLowerCase().includes(ql));
       const cMatches = DB.cargos.filter(c => `${c.ID_Cargo} ${c.Cargo} ${c._area} ${c.Temas_Resumen}`.toLowerCase().includes(ql));
       html = `<div><strong>Resultados para "${esc(q)}":</strong> ${cMatches.length} cargos y ${swMatches.length} herramientas coinciden.</div>`;
       if (swMatches.length) {
         const s = swMatches[0];
-        html += `<div style="margin-top:8px;">Software destacado: <span class="badge b-ok">${esc(s.name)}</span> en <strong>${s.cargos.size} cargos</strong> (${fmtNum(s.hours,1)} h). <button class="btn" onclick="filterBySoftware('${esc(s.name)}')">Filtrar en Explorador</button></div>`;
+        html += `<div style="margin-top:8px;">Software destacado: <span class="badge b-ok">${esc(s.name)}</span> en <strong>${s.cargos.size} cargos</strong>. <button class="btn" onclick="filterBySoftware('${esc(s.name)}')">Filtrar en Explorador</button></div>`;
       }
       if (cMatches.length) {
         html += `<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;">` +
-          cMatches.slice(0, 10).map(c => `<button class="btn" onclick="openCargoDrawer('${esc(c.ID_Cargo)}')">[${esc(c.ID_Cargo)}] ${esc(c.Cargo)} (${fmtNum(c._horas,1)} h)</button>`).join("") + `</div>`;
+          cMatches.slice(0, 10).map(c => `<button class="btn" onclick="openCargoDrawer('${esc(c.ID_Cargo)}')">[${esc(c.ID_Cargo)}] ${esc(c.Cargo)}</button>`).join("") + `</div>`;
       }
     }
     box.innerHTML = html;
@@ -1951,7 +1813,7 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
     const ql = q.trim().toLowerCase();
     const res = [];
     DB.cargos.filter(c => !ql || `${c.ID_Cargo} ${c.Cargo} ${c._area}`.toLowerCase().includes(ql)).slice(0, 8)
-      .forEach(c => res.push({ t: "CARGO", l: `[${c.ID_Cargo}] ${c.Cargo}`, sub: `${c._area} · ${fmtNum(c._horas,1)} h`, fn: () => { closePalette(); openCargoDrawer(c.ID_Cargo); } }));
+      .forEach(c => res.push({ t: "CARGO", l: `[${c.ID_Cargo}] ${c.Cargo}`, sub: `${c._area} · ${c._items} competencias`, fn: () => { closePalette(); openCargoDrawer(c.ID_Cargo); } }));
     SW_LIST.filter(s => !ql || s.name.toLowerCase().includes(ql)).slice(0, 6)
       .forEach(s => res.push({ t: "SOFTWARE", l: s.name, sub: `${s.cargos.size} cargos · ${s.cat}`, fn: () => { closePalette(); filterBySoftware(s.name); } }));
     AREAS.filter(a => !ql || a.toLowerCase().includes(ql)).slice(0, 4)
@@ -2359,13 +2221,12 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
     document.getElementById("transversalesGrid").innerHTML = list.map(eco => {
       const matchedSW = SW_LIST.filter(s => eco.match(s.name));
       const cargoIds = new Set();
-      let totHrs = 0;
-      matchedSW.forEach(s => { s.cargos.forEach(id => cargoIds.add(id)); totHrs += s.hours; });
+      matchedSW.forEach(s => { s.cargos.forEach(id => cargoIds.add(id)); });
       return `
         <div class="kpi-card" style="--accent:${eco.color};display:flex;flex-direction:column;gap:9px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span class="badge b-ok">${esc(eco.badge)}</span>
-            <span style="font-size:11.5px;color:var(--text-dim);">${cargoIds.size ? `${cargoIds.size} cargos · ${fmtNum(totHrs,0)} h` : "Estándar Institucional"}</span>
+            <span style="font-size:11.5px;color:var(--text-dim);">${cargoIds.size ? `${cargoIds.size} cargos` : "Estándar Institucional"}</span>
           </div>
           <div style="font-size:16px;font-weight:800;">${esc(eco.title)}</div>
           <div style="font-size:12.5px;color:var(--text-dim);line-height:1.45;">${esc(eco.desc)}</div>
@@ -2388,13 +2249,13 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
     const filtered = allInst.filter(s => !q || `${s.name} ${s.cat} ${Array.from(s.areas).join(" ")}`.toLowerCase().includes(q));
 
     const totCargosSet = new Set();
-    let totHrs = 0;
-    allInst.forEach(s => { s.cargos.forEach(id => totCargosSet.add(id)); totHrs += s.hours; });
+    const totAreasSet = new Set();
+    allInst.forEach(s => { s.cargos.forEach(id => totCargosSet.add(id)); s.areas.forEach(a => totAreasSet.add(a)); });
 
     document.getElementById("instKpis").innerHTML = `
       <div class="kpi-card" style="--accent:var(--cyan)"><div class="kpi-label">Herramientas Propias</div><div class="kpi-val">${allInst.length}</div><div class="kpi-sub">Zoho, SINU, Iceberg, Ayuda Ventas, Portal Pagos, CTAyuda y más</div></div>
       <div class="kpi-card" style="--accent:var(--emerald)"><div class="kpi-label">Cargos Impactados</div><div class="kpi-val">${totCargosSet.size}</div><div class="kpi-sub">De ${DB.cargos.length} cargos analizados</div></div>
-      <div class="kpi-card" style="--accent:var(--indigo)"><div class="kpi-label">Horas de Formación</div><div class="kpi-val">${fmtNum(totHrs,0)} h</div><div class="kpi-sub">Carga en aplicativos propios</div></div>
+      <div class="kpi-card" style="--accent:var(--indigo)"><div class="kpi-label">Áreas Impactadas</div><div class="kpi-val">${totAreasSet.size}</div><div class="kpi-sub">De ${AREAS.length} áreas mapeadas</div></div>
     `;
 
     const featuredPatterns = [
@@ -2408,8 +2269,8 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
 
     document.getElementById("instCards").innerHTML = featuredPatterns.map(fp => {
       const grp = filtered.filter(s => fp.rx.test(s.name));
-      const cSet = new Set(); let hrs = 0; const aSet = new Set();
-      grp.forEach(s => { s.cargos.forEach(c => cSet.add(c)); s.areas.forEach(a => aSet.add(a)); hrs += s.hours; });
+      const cSet = new Set(); const aSet = new Set();
+      grp.forEach(s => { s.cargos.forEach(c => cSet.add(c)); s.areas.forEach(a => aSet.add(a)); });
       return `
         <div class="cargo-card" onclick="${grp[0] ? `filterBySoftware('${esc(grp[0].name)}')` : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -2417,14 +2278,14 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
             <strong>${cSet.size} cargos</strong>
           </div>
           <div class="cargo-title">${esc(fp.title)}</div>
-          <div class="cargo-meta"><span>${aSet.size} áreas</span><span>${fmtNum(hrs,1)} h totales</span></div>
+          <div class="cargo-meta"><span>${aSet.size} áreas</span><span>${grp.length} herramientas</span></div>
           <div class="sw-pills">${grp.map(g => `<span class="sw-pill">${esc(g.name)} (${g.cargos.size})</span>`).join("") || "<span class='sw-pill'>Catálogo institucional</span>"}</div>
         </div>`;
     }).join("");
 
     document.getElementById("instTable").innerHTML = `
       <table>
-        <thead><tr><th>Herramienta Institucional</th><th>Categoría</th><th>Cargos</th><th>Áreas</th><th>Horas</th><th>Acción</th></tr></thead>
+        <thead><tr><th>Herramienta Institucional</th><th>Categoría</th><th>Cargos</th><th>Áreas</th><th>Acción</th></tr></thead>
         <tbody>
           ${filtered.map(s => `
             <tr>
@@ -2432,7 +2293,6 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
               <td>${esc(s.cat)}</td>
               <td><span class="badge b-info">${s.cargos.size}</span></td>
               <td>${esc(Array.from(s.areas).join(", "))}</td>
-              <td>${fmtNum(s.hours,1)} h</td>
               <td><button class="btn" onclick="filterBySoftware('${esc(s.name)}')">Ver Cargos</button></td>
             </tr>`).join("")}
         </tbody>
@@ -2440,8 +2300,8 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
 
     document.getElementById("exportInstCsvBtn").onclick = () => {
       downloadCSV("EFI_Herramientas_Institucionales.csv", [
-        ["Software","Categoria","Cargos","Areas","Horas_Est"],
-        ...filtered.map(s => [s.name, s.cat, s.cargos.size, Array.from(s.areas).join("; "), s.hours.toFixed(1)])
+        ["Software","Categoria","Cargos","Areas"],
+        ...filtered.map(s => [s.name, s.cat, s.cargos.size, Array.from(s.areas).join("; ")])
       ]);
     };
   }
@@ -2458,12 +2318,12 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
     const catF = extCatSel.value;
     const filtered = allExt.filter(s => (!catF || s.cat === catF) && (!q || `${s.name} ${s.cat} ${Array.from(s.areas).join(" ")}`.toLowerCase().includes(q)));
 
-    const cSet = new Set(); let totHrs = 0;
-    filtered.forEach(s => { s.cargos.forEach(id => cSet.add(id)); totHrs += s.hours; });
+    const cSet = new Set(); const extAreas = new Set();
+    filtered.forEach(s => { s.cargos.forEach(id => cSet.add(id)); s.areas.forEach(a => extAreas.add(a)); });
     document.getElementById("extKpis").innerHTML = `
       <div class="kpi-card" style="--accent:var(--violet)"><div class="kpi-label">Herramientas Externas</div><div class="kpi-val">${filtered.length}</div><div class="kpi-sub">BI, Diseño, IA externa, Pauta, Dev, Portales</div></div>
       <div class="kpi-card" style="--accent:var(--cyan)"><div class="kpi-label">Cargos con Uso</div><div class="kpi-val">${cSet.size}</div><div class="kpi-sub">De ${DB.cargos.length} cargos totales</div></div>
-      <div class="kpi-card" style="--accent:var(--amber)"><div class="kpi-label">Horas Estimadas</div><div class="kpi-val">${fmtNum(totHrs,0)} h</div><div class="kpi-sub">Formación técnica externa</div></div>
+      <div class="kpi-card" style="--accent:var(--amber)"><div class="kpi-label">Áreas con Uso</div><div class="kpi-val">${extAreas.size}</div><div class="kpi-sub">De ${AREAS.length} áreas mapeadas</div></div>
     `;
 
     document.getElementById("extCards").innerHTML = filtered.map(s => `
@@ -2473,13 +2333,13 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
           <strong>${s.cargos.size} cargos</strong>
         </div>
         <div class="cargo-title">${esc(s.name)}</div>
-        <div class="cargo-meta"><span>${s.areas.size} áreas</span><span>${fmtNum(s.hours,1)} h</span></div>
+        <div class="cargo-meta"><span>${s.areas.size} áreas</span><span>${s.cargos.size} cargos</span></div>
         <div style="font-size:11.5px;color:var(--text-dim);">${esc(Array.from(s.areas).slice(0,3).join(" · "))}</div>
       </div>`).join("");
 
     document.getElementById("extTable").innerHTML = `
       <table>
-        <thead><tr><th>Herramienta Externa</th><th>Categoría</th><th>Cargos</th><th>Áreas</th><th>Horas</th><th>Acción</th></tr></thead>
+        <thead><tr><th>Herramienta Externa</th><th>Categoría</th><th>Cargos</th><th>Áreas</th><th>Acción</th></tr></thead>
         <tbody>
           ${filtered.map(s => `
             <tr>
@@ -2487,7 +2347,6 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
               <td>${esc(s.cat)}</td>
               <td><span class="badge b-warn">${s.cargos.size}</span></td>
               <td>${esc(Array.from(s.areas).join(", "))}</td>
-              <td>${fmtNum(s.hours,1)} h</td>
               <td><button class="btn" onclick="filterBySoftware('${esc(s.name)}')">Ver Cargos</button></td>
             </tr>`).join("")}
         </tbody>
@@ -2495,8 +2354,8 @@ window.EFI_ONBOARDING_V7 = {"comparativo":[["Aspecto","Modelo anterior","Nuevo m
 
     document.getElementById("exportExtCsvBtn").onclick = () => {
       downloadCSV("EFI_Herramientas_Externas.csv", [
-        ["Software","Categoria","Cargos","Areas","Horas_Est"],
-        ...filtered.map(s => [s.name, s.cat, s.cargos.size, Array.from(s.areas).join("; "), s.hours.toFixed(1)])
+        ["Software","Categoria","Cargos","Areas"],
+        ...filtered.map(s => [s.name, s.cat, s.cargos.size, Array.from(s.areas).join("; ")])
       ]);
     };
   }

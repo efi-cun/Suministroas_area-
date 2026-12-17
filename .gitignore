@@ -1,5 +1,10 @@
 ~$*.xlsx
 ~$*.xlsm
+*.xlsx
+*.xlsm
+*.gs
+*.txt
+_vba_cmd_src/
 Thumbs.db
 .DS_Store
 *.tmp
